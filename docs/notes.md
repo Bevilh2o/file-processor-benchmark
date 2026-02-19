@@ -1,31 +1,39 @@
 ## Notes
 
 ## Naive version
-RAM: Picco evidente, poi memoria liberata
-Time: 2.7s
-CPU: user 1.2 / sys 2.0s
-Osservazioni: il programma carica tutto il file in memoria, esecuzione veloce ma con uso RAM elevato.
+RAM: noticeable peak, then memory released  
+Time: 2.7s  
+CPU: user 1.2s / sys 2.0s  
+
+Observations: the program loads the entire file into memory. Execution is relatively fast but with high RAM usage.
+
+---
 
 ## Streaming version
-RAM: Utilizzo stabile durante tutta l'esecuzione, nessun picco evidente.
-Time: 0.9s
-CPU: user 0.8 / sys 0.2s
-Osservazioni: Lettura streaming ha mantenuto memoria costante e comportamento più efficente rispetto alla versione naive.
+RAM: stable usage throughout the entire execution, no visible peaks  
+Time: 0.9s  
+CPU: user 0.8s / sys 0.2s  
 
-##Profiling streaming
+Observations: streaming the file kept memory usage constant and resulted in a more efficient behavior compared to the naive approach.
 
-Alloc: ~170 KB → ~176 KB
-TotalAlloc: invariato
-Sys: ~5975 KB
-NumGC: 0
+---
 
-Osservazioni: memoria praticamente stabile durante tutta l’esecuzione
+## Streaming profiling
 
-##Profiling naive
+Alloc: ~170 KB → ~176 KB  
+TotalAlloc: unchanged  
+Sys: ~5975 KB  
+NumGC: 0  
 
-Alloc: ~170 KB → ~1.95 GB
-TotalAlloc: ~1.95 GB
-Sys: ~1.96 GB
-NumGC: 2
+Observations: memory remained essentially stable during the whole execution.
 
-Osservazioni: caricamento completo del file provoca enorme pressione sulla memoria e attivazione del garbage collector, confermando la scarsa scalabilità dell’approccio naive.
+---
+
+## Naive profiling
+
+Alloc: ~170 KB → ~1.95 GB  
+TotalAlloc: ~1.95 GB  
+Sys: ~1.96 GB  
+NumGC: 2  
+
+Observations: loading the entire file into memory caused significant memory pressure and triggered garbage collection, confirming the poor scalability of the naive approach.

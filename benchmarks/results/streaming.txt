@@ -1,0 +1,13 @@
+Alloc = 170 KB
+TotalAlloc = 170 KB
+Sys = 6231 KB
+NumGC = 0
+Total lines: 50000000
+Alloc = 176 KB
+TotalAlloc = 176 KB
+Sys = 6231 KB
+NumGC = 0
+
+real	0m0.991s
+user	0m0.814s
+sys	0m0.233s
